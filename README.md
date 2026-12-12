@@ -2,6 +2,10 @@
 
 这是易语言 32 位旧版支持库的维护仓库，内置 C/C++ ONNX 推理引擎，支持库对易语言提供 `视觉_` 系列命令。此仓库不包含后续的 `YOLO_x64` 跨进程工程，不需要 ONNX Runtime 或 OpenCV。可选 GPU 路径通过 Windows DirectML/D3D12 运行；没有合适的 DirectML 后端时用 CPU。是否支持某个模型取决于算子、输入输出及任务类型，不等同于通用 ONNX 运行时。
 
+## NVIDIA GPU 兼容性说明
+
+作者没有 NVIDIA 显卡，**没有在 NVIDIA 显卡上完成实际测试**。GPU 后端只做过基础适配；已完成的显卡实测使用的是 Intel Arc（I 卡）。因此，不能保证 NVIDIA 显卡能够直接使用，也不能保证其驱动、DirectML/D3D12 路径或不同模型都兼容。请将 NVIDIA GPU 支持视为**未经验证**，不要把基本适配当成已通过 NVIDIA 实机验证。CPU 路径单独提供，但 NVIDIA 设备上的具体行为仍需自行测试。
+
 ## 安装 Release
 
 | 文件 | 放置位置 |
