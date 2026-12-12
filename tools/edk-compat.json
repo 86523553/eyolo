@@ -1,0 +1,287 @@
+{
+  "fnshare.c": {
+    "input": "fnshare.cpp",
+    "input_sha256": "d65328581695e006005aa55c6ba75fb1fd28fbb648402f914509e1f86b0aa5dd",
+    "output_sha256": "ede467bcc7748f07a61308ea40fe82a1d0079308296182dd9915f286209466e6",
+    "edits": [
+      [
+        4,
+        5,
+        [
+          "#include \"stdafx.h\"\r\n"
+        ]
+      ],
+      [
+        6,
+        6,
+        [
+          "#include \"lang.h\"          /* SetLogfont_CompileLanVer 需要 __COMPILE_LANG_VER */\r\n",
+          "#include <assert.h>\r\n"
+        ]
+      ],
+      [
+        41,
+        42,
+        [
+          "\tif(g_fn_OnSysNotify)\r\n"
+        ]
+      ],
+      [
+        49,
+        50,
+        [
+          "\tassert(g_fnNotifySys != NULL);\r\n"
+        ]
+      ],
+      [
+        72,
+        73,
+        [
+          "// （C 没有函数重载，这里对应原来 C++ 的 CloneTextData(ps, nTextLen) 重载）\r\n",
+          "char* CloneTextDataEx (char* ps, INT nTextLen)\r\n"
+        ]
+      ],
+      [
+        188,
+        189,
+        [
+          "\tGetObject (GetStockObject (DEFAULT_GUI_FONT), sizeof (LOGFONT), pLogfont);\r\n"
+        ]
+      ]
+    ]
+  },
+  "fnshare.h": {
+    "input": "fnshare.h",
+    "input_sha256": "3a063a9001539a9a18a4d6f34b1408aceab9bd27b509208a235af7b1c0826081",
+    "output_sha256": "6765325c98cbbadf023c93776e03400b3a7cf41f2375ef074ad656fee391d488",
+    "edits": [
+      [
+        10,
+        10,
+        [
+          "/* 本单元单独编译时需要 lib2.h 里的 DATA_TYPE / PMDATA_INF 等类型定义 */\r\n",
+          "#include \"lib2.h\"\r\n",
+          "\r\n"
+        ]
+      ],
+      [
+        13,
+        13,
+        [
+          "/*\r\n",
+          "    注意：C 语言没有函数重载，原来 C++ 里的两个 CloneTextData 重载\r\n",
+          "    （一个参数 / 两个参数）必须拆成两个不同的名字。\r\n",
+          "    CloneTextData      —— 以零结尾文本建立易语言文本数据\r\n",
+          "    CloneTextDataEx    —— 指定长度建立易语言文本数据（nTextLen 为文本长度，不含结尾零）\r\n",
+          "*/\r\n"
+        ]
+      ],
+      [
+        14,
+        15,
+        [
+          "char* CloneTextDataEx (char* ps, INT nTextLen);\r\n"
+        ]
+      ],
+      [
+        23,
+        23,
+        [
+          "/* 注意：lib2.h 中也定义了 _WT，两边展开结果一致，这里加保护避免重复定义告警。 */\r\n",
+          "#ifndef _WT\r\n"
+        ]
+      ],
+      [
+        28,
+        28,
+        [
+          "#endif\r\n"
+        ]
+      ],
+      [
+        30,
+        31,
+        [
+          "typedef INT (__cdecl *PFN_ON_SYS_NOTIFY) (INT nMsg, DWORD dwParam1, DWORD dwParam2);\r\n"
+        ]
+      ]
+    ]
+  },
+  "lib2.h": {
+    "input": "lib2.h",
+    "input_sha256": "1a2637622ca541276eea4035629104b144ef9cff0fef8866a5e984d04ba7be34",
+    "output_sha256": "5591e9a35265521480291f8474619a3fefd12a65bebe70f69378e270e8ab3a80",
+    "edits": [
+      [
+        0,
+        0,
+        [
+          "#include <windows.h>\r\n"
+        ]
+      ],
+      [
+        235,
+        236,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        298,
+        299,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        310,
+        311,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        535,
+        536,
+        [
+          "\ttypedef INT (WINAPI *PFN_ON_NOTIFY_UNIT) (INT nMsg, DWORD dwParam1, DWORD dwParam2 );//DWORD dwParam1 = 0, DWORD dwParam2 = 0\r\n"
+        ]
+      ],
+      [
+        551,
+        553,
+        [
+          "    #ifdef __cplusplus\r\n",
+          "\t\tHWND hDesignWnd , BOOL blInDesignMode);//= 0  = FALSE\r\n"
+        ]
+      ],
+      [
+        575,
+        577,
+        [
+          "    #ifdef __cplusplus\r\n",
+          "\t\tBOOL* pblModified , LPVOID pResultExtraData );//= NULL  = NULL\r\n"
+        ]
+      ],
+      [
+        603,
+        604,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        672,
+        674,
+        [
+          "    #ifdef __cplusplus\r\n",
+          "\t\tPUNIT_PROPERTY_VALUE pPropertyVaule, LPTSTR* ppszTipText );//= NULL\r\n"
+        ]
+      ],
+      [
+        814,
+        818,
+        [
+          "    // 保存当前结构对齐字节数，并设置为以一字节对齐。\r\n",
+          "    // 注意：tcc 不支持带名字的 pack 栈（#pragma pack(push, name)），\r\n",
+          "    // 这里统一使用匿名 pack 栈，MSVC 与 tcc 均支持。\r\n",
+          "    #pragma pack (push, 1)\r\n"
+        ]
+      ],
+      [
+        880,
+        883,
+        [
+          "    #pragma pack (pop)    // 恢复原有结构对齐字节数。\r\n"
+        ]
+      ],
+      [
+        889,
+        890,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        905,
+        906,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        913,
+        914,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        935,
+        936,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        967,
+        968,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        990,
+        991,
+        [
+          "#ifdef __cplusplus\r\n"
+        ]
+      ],
+      [
+        1192,
+        1234,
+        [
+          "\r\n"
+        ]
+      ],
+      [
+        1240,
+        1242,
+        [
+          "#ifdef __cplusplus\r\n",
+          "    typedef INT (WINAPI *PFN_NOTIFY_LIB) (INT nMsg, DWORD dwParam1, DWORD dwParam2 );// = 0 = 0\r\n"
+        ]
+      ],
+      [
+        1243,
+        1244,
+        [
+          "    typedef INT (WINAPI *PFN_NOTIFY_SYS) (INT nMsg, DWORD dwParam1 , DWORD dwParam2 );//= 0  = 0\r\n"
+        ]
+      ],
+      [
+        1309,
+        1311,
+        []
+      ]
+    ]
+  },
+  "krnllib.h": {
+    "input": "krnllib.h",
+    "input_sha256": "5c2aeb22daaf48b4b238d268d4bc5342afc876d465853223de04732ecfc907d3",
+    "output_sha256": "5c2aeb22daaf48b4b238d268d4bc5342afc876d465853223de04732ecfc907d3",
+    "edits": []
+  },
+  "lang.h": {
+    "input": "lang.h",
+    "input_sha256": "6becafedea8857dbbcc4870d2e1c221f75391a977047a767b13d1aea7f3cdc8b",
+    "output_sha256": "6becafedea8857dbbcc4870d2e1c221f75391a977047a767b13d1aea7f3cdc8b",
+    "edits": []
+  },
+  "mtypes.h": {
+    "input": "mtypes.h",
+    "input_sha256": "d9820037bd2a8673898a531784742bbd617c43a6aeb4d2bd817d012f4cea7040",
+    "output_sha256": "d9820037bd2a8673898a531784742bbd617c43a6aeb4d2bd817d012f4cea7040",
+    "edits": []
+  }
+}
